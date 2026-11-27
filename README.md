@@ -4,7 +4,7 @@ Shared reusable GitHub Actions workflows for the **drumandbytes** organization.
 
 This repository is public out of necessity rather than preference: a public
 repository cannot call a reusable workflow stored in a private one, and several
-of the org's repos are public. Nothing sensitive lives here, every workflow is
+of the org's repos are public. Nothing sensitive lives here: every workflow is
 generic, with repo-specific values (directories, project names, account IDs)
 passed in as inputs or secrets by the caller.
 
@@ -94,7 +94,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 ```
 
-The `paths` filter stays in the caller, a reusable workflow cannot define its
+The `paths` filter stays in the caller; a reusable workflow cannot define its
 own triggers.
 
 ### `deploy-cloudflare-pages.yml`
@@ -116,7 +116,7 @@ Builds and deploys a Cloudflare Pages site. Defaults target a Vite-style app
 | `sitemap-artifact` | no | `""` | Upload the built `sitemap*.xml` files as this artifact, for `indexnow.yml` |
 
 Secrets as for the Worker deploy. Callers must grant `deployments: write` so
-wrangler can record a GitHub Deployment, a reusable workflow cannot elevate
+wrangler can record a GitHub Deployment; a reusable workflow cannot elevate
 the caller's permissions.
 
 ```yaml
@@ -325,7 +325,7 @@ Trivy scan, in one of two modes:
 
 - **`fs`** (default) scans the checked-out tree for vulnerable dependencies,
   committed secrets and IaC misconfigurations.
-- **`image`** builds the Dockerfile locally (not pushed) and scans the image,
+- **`image`** builds the Dockerfile locally (not pushed) and scans the image:
   the real risk surface for a container is its base image and OS packages.
   Build layers are cached; on GitHub-hosted runners only default-branch runs
   write the cache.
@@ -379,7 +379,7 @@ branch has moved on, the CI run for the new head decides. With
 `use-app-token-for-merge`, the app token is scoped to `contents`,
 `pull-requests` and `workflows` (Dependabot action bumps edit workflow files).
 
-There is no "approve" step, the org ruleset requires zero approving reviews,
+There is no "approve" step: the org ruleset requires zero approving reviews,
 and Actions is blocked from approving PRs org-wide by design.
 
 | Input | Required | Default | Description |

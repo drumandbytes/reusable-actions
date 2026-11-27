@@ -49,6 +49,6 @@ For this to work, **squash-merge every PR** and give it a
 | `chore:` `docs:` `ci:` `test:` `refactor:` `build:` | no release | `docs: fix a badge link` |
 
 Dependabot is configured to prefix its PRs with `fix(deps):`, so dependency bumps
-become patch releases on their own, no action needed beyond the usual auto-merge.
+become patch releases on their own; no action needed beyond the usual auto-merge.
 
-Don't hand-edit `CHANGELOG.md`, version files, or tags, release-please owns them.
+Don't hand-edit `CHANGELOG.md`, version files, or tags; release-please owns them.
