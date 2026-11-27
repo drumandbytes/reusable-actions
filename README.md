@@ -4,7 +4,7 @@ Shared reusable GitHub Actions workflows for the **drumandbytes** organization.
 
 This repository is public out of necessity rather than preference: a public
 repository cannot call a reusable workflow stored in a private one, and several
-of the org's repos are public. Nothing sensitive lives here — every workflow is
+of the org's repos are public. Nothing sensitive lives here, every workflow is
 generic, with repo-specific values (directories, project names, account IDs)
 passed in as inputs or secrets by the caller.
 
@@ -39,17 +39,17 @@ rather than a rewrite of an existing one.
 
 Common to all of them:
 
-- **`runner`** — every workflow except `go-ci` and `python-action-ci` takes a
+- **`runner`**: every workflow except `go-ci` and `python-action-ci` takes a
   `runner` input (default `ubuntu-latest`) to move its jobs onto self-hosted
   runners.
-- **Timeouts** — every job is capped at 60 minutes.
-- **Node version** — the Node-based workflows read `node = "…"` from the
+- **Timeouts**: every job is capped at 60 minutes.
+- **Node version**: the Node-based workflows read `node = "…"` from the
   nearest `mise.toml` / `.mise.toml`, searching from the working directory up
   to the repo root. The `node-version` input is only the fallback. The lookup
   is the composite action `.github/actions/resolve-node-version`, which the
   workflows call with GitHub's `$/` syntax so it always runs from the same
   commit as the workflow itself.
-- **Self-hosted runners** — need Actions runner **2.336.0 or newer** (for
+- **Self-hosted runners**: need Actions runner **2.336.0 or newer** (for
   `$/`), plus `node`, `jq` and `unzip` on the host. GitHub-hosted runners have
   all of these. Node workflows skip the Actions dependency cache there: the
   VM's own `~/.npm` / pnpm store already persists between runs. Likewise
@@ -94,7 +94,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 ```
 
-The `paths` filter stays in the caller — a reusable workflow cannot define its
+The `paths` filter stays in the caller, a reusable workflow cannot define its
 own triggers.
 
 ### `deploy-cloudflare-pages.yml`
@@ -116,7 +116,7 @@ Builds and deploys a Cloudflare Pages site. Defaults target a Vite-style app
 | `sitemap-artifact` | no | `""` | Upload the built `sitemap*.xml` files as this artifact, for `indexnow.yml` |
 
 Secrets as for the Worker deploy. Callers must grant `deployments: write` so
-wrangler can record a GitHub Deployment — a reusable workflow cannot elevate
+wrangler can record a GitHub Deployment, a reusable workflow cannot elevate
 the caller's permissions.
 
 ```yaml
@@ -379,7 +379,7 @@ branch has moved on, the CI run for the new head decides. With
 `use-app-token-for-merge`, the app token is scoped to `contents`,
 `pull-requests` and `workflows` (Dependabot action bumps edit workflow files).
 
-There is no "approve" step — the org ruleset requires zero approving reviews,
+There is no "approve" step, the org ruleset requires zero approving reviews,
 and Actions is blocked from approving PRs org-wide by design.
 
 | Input | Required | Default | Description |

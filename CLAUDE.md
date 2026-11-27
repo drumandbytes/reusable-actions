@@ -5,7 +5,7 @@
 Shared reusable GitHub Actions workflows for the drumandbytes org, called via
 `workflow_call`. Public out of necessity, not preference: a public caller repo
 can't invoke a reusable workflow hosted in a private one, and several org
-repos are public. Nothing sensitive lives here — every workflow takes
+repos are public. Nothing sensitive lives here, every workflow takes
 repo-specific values (directories, project names, account IDs) as inputs or
 secrets supplied by the caller. See README.md for usage examples.
 
@@ -32,7 +32,7 @@ truth if the two ever disagree.
 | `zizmor.yml` | none | — |
 
 `ci.yml`, `dependabot-auto-merge.yml`, `self-release-please.yml` are this
-repo's own CI/release plumbing — no `workflow_call` trigger, not meant for
+repo's own CI/release plumbing, no `workflow_call` trigger, not meant for
 callers. `ci.yml` runs actionlint and zizmor (via the local `zizmor.yml`, which self-tests it); accepted zizmor findings live in
 `.github/zizmor.yml` (or inline `# zizmor: ignore[...]`) with a reason each.
 
@@ -73,7 +73,7 @@ repos too.
 Callers pin to the floating major tag: `...@v1`. The tag moves forward with
 backwards-compatible changes; a breaking change gets a new major tag rather
 than a rewrite of an existing one. Squash-merge PRs with a Conventional
-Commits title — release-please reads that history to cut releases and move
+Commits title, release-please reads that history to cut releases and move
 the floating tags.
 
 `refactor:`, `chore:`, `ci:` and `docs:` cut no release. To ship them without
