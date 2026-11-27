@@ -150,7 +150,7 @@ never fails the caller's run (`continue-on-error`). The site must serve
 | Input | Required | Default | Description |
 |---|---|---|---|
 | `host` | yes | — | Hostname, e.g. `delistd.dev` |
-| `key` | yes | — | IndexNow key — pass the org's `INDEXNOW_KEY` variable |
+| `key` | yes | — | IndexNow key: pass the org's `INDEXNOW_KEY` variable |
 | `runner` | no | `ubuntu-latest` | |
 | `sitemap-artifact` | no | `""` | Artifact holding the built sitemaps, paths as served (`sitemap.xml` at its root) |
 
@@ -325,7 +325,7 @@ Trivy scan, in one of two modes:
 
 - **`fs`** (default) scans the checked-out tree for vulnerable dependencies,
   committed secrets and IaC misconfigurations.
-- **`image`** builds the Dockerfile locally (not pushed) and scans the image —
+- **`image`** builds the Dockerfile locally (not pushed) and scans the image,
   the real risk surface for a container is its base image and OS packages.
   Build layers are cached; on GitHub-hosted runners only default-branch runs
   write the cache.
@@ -385,7 +385,7 @@ and Actions is blocked from approving PRs org-wide by design.
 | Input | Required | Default | Description |
 |---|---|---|---|
 | `allowed-authors` | no | `["dependabot[bot]"]` | JSON array of authors eligible whatever they change |
-| `patch-only-authors` | no | `[]` | JSON array of authors eligible only for a patch bump in `.release-please-manifest.json` — for release-please's PR author |
+| `patch-only-authors` | no | `[]` | JSON array of authors eligible only for a patch bump in `.release-please-manifest.json`, for release-please's PR author |
 | `merge-method` | no | `squash` | `squash`, `merge` or `rebase` |
 | `use-app-token-for-merge` | no | `false` | Merge with the dnb-robot app token, so a merged release PR triggers the next release-please run (`GITHUB_TOKEN` merges trigger nothing) |
 | `runner` | no | `ubuntu-latest` | |
@@ -427,7 +427,7 @@ calling repo's root. Runs as the dnb-robot app so tag pushes get past the
 
 | Input | Required | Default | Description |
 |---|---|---|---|
-| `move-floating-tags` | no | `false` | Move `vN` / `vN.M` onto each release — for repos consumed as `@v1` |
+| `move-floating-tags` | no | `false` | Move `vN` / `vN.M` onto each release, for repos consumed as `@v1` |
 | `runner` | no | `ubuntu-latest` | |
 
 | Secret | Required | Description |
