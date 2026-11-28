@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.5](https://github.com/drumandbytes/reusable-actions/compare/v1.20.4...v1.20.5) (2026-11-28)
+
+
+### Bug Fixes
+
+* **deps:** bump actions/create-github-app-token ([#75](https://github.com/drumandbytes/reusable-actions/issues/75)) ([1cae63c](https://github.com/drumandbytes/reusable-actions/commit/1cae63c38e52d82490a10b84990d083f05649056))
+
 ## [1.20.4](https://github.com/drumandbytes/reusable-actions/compare/v1.20.3...v1.20.4) (2026-11-14)
 
 
