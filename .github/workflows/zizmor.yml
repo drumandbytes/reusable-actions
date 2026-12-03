@@ -35,6 +35,17 @@ jobs:
         with:
           persist-credentials: false
 
+      # Self-hosted runners reuse workspaces. Checkout cleans untracked files but leaves a submodule
+      # directory at whatever commit an earlier job checked out there, and zizmor audits those files too.
+      # Empty every submodule path (zizmor does not need them, and their own repos audit themselves).
+      - name: Empty stale submodule directories
+        run: |
+          [ -f .gitmodules ] || exit 0
+          git config -f .gitmodules --get-regexp '\.path$' | while read -r _ path; do
+            [ -d "$path" ] && find "$path" -mindepth 1 -delete
+          done
+          true
+
       - uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
         with:
           advanced-security: false
