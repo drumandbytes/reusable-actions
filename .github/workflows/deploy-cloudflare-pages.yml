@@ -31,7 +31,7 @@ on:
         description: Node.js version, unless mise.toml pins one.
         required: false
         type: string
-        default: "24"
+        default: "26"
       build-env:
         description: JSON object of environment variables for the build, e.g. VITE_* values.
         required: false
