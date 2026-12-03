@@ -283,6 +283,8 @@ per-arch job split, as in `nordvpn`'s `build.yml`.
 | `context` | no | `.` | Build context |
 | `file` | no | `<context>/Dockerfile` | Dockerfile path |
 | `target` | no | last stage | Build stage to stop at |
+| `extra_image` | no | none | Second image from the same Dockerfile, built in the same job after the first (set with `extra_target`) |
+| `extra_target` | no | none | Build stage for `extra_image`. Both images get the same `tags` rules |
 | `push` | no | `true` | `false` only builds (e.g. on pull requests): no push, no attestation |
 | `platforms` | no | `linux/amd64,linux/arm64` | Target platforms |
 | `tags` | no | `latest` on the default branch, long `sha`, `{{version}}`, `{{major}}.{{minor}}` | docker/metadata-action `tags` rules |
@@ -295,6 +297,11 @@ keeps other images, so the next job doesn't re-pull base and service images. Tha
 builder does one platform only: pass `platforms: linux/amd64`. **Private**
 repos get no attestation step: artifact attestations need GitHub Enterprise
 Cloud for private repositories.
+
+Two images that share build stages (an app and its migration image, say) belong in
+one call with `extra_image` and `extra_target`. A matrix over `target` puts each image
+on whichever runner is free, and the layer cache is per runner, so the shared stages
+are rebuilt from scratch.
 
 The caller must grant the job's permissions, even where the attestation is
 skipped (a called job can't ask for more than its caller grants):
