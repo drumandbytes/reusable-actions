@@ -32,6 +32,16 @@ on:
         required: false
         type: string
         default: ""
+      extra_image:
+        description: Second image built from the same Dockerfile in this job, so it reuses the first build's layer cache on the same runner. Needs extra_target.
+        required: false
+        type: string
+        default: ""
+      extra_target:
+        description: Build stage for extra_image. Empty means no second image.
+        required: false
+        type: string
+        default: ""
       push:
         description: Push and attest the image. false only builds it, e.g. on pull requests.
         required: false
@@ -102,6 +112,13 @@ jobs:
           images: ${{ steps.image.outputs.name }}
           tags: ${{ inputs.tags }}
 
+      - uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        id: meta_extra
+        if: inputs.extra_target != ''
+        with:
+          images: ${{ inputs.extra_image }}
+          tags: ${{ inputs.tags }}
+
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         id: build
         env:
@@ -119,6 +136,23 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
 
+      # Same job and daemon as the first build, so the shared stages are cache hits.
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        id: build_extra
+        if: inputs.extra_target != ''
+        env:
+          DOCKER_BUILD_SUMMARY: "false"
+          DOCKER_BUILD_RECORD_UPLOAD: "false"
+        with:
+          context: ${{ inputs.context }}
+          file: ${{ inputs.file }}
+          target: ${{ inputs.extra_target }}
+          platforms: ${{ inputs.platforms }}
+          push: ${{ inputs.push }}
+          provenance: ${{ runner.environment == 'self-hosted' && 'false' || '' }}
+          tags: ${{ steps.meta_extra.outputs.tags }}
+          labels: ${{ steps.meta_extra.outputs.labels }}
+
       # Stored next to the image in GHCR. Verify with:
       #   gh attestation verify oci://<image>:latest --owner <owner>
       - uses: actions/attest-build-provenance@v4
@@ -128,16 +162,24 @@ jobs:
           subject-digest: ${{ steps.build.outputs.digest }}
           push-to-registry: true
 
+      - uses: actions/attest-build-provenance@v4
+        if: inputs.extra_target != '' && inputs.push && !github.event.repository.private
+        with:
+          subject-name: ${{ inputs.extra_image }}
+          subject-digest: ${{ steps.build_extra.outputs.digest }}
+          push-to-registry: true
+
       - name: Clean self-hosted runner Docker storage
         if: always() && runner.environment == 'self-hosted'
         env:
           TAGS: ${{ steps.meta.outputs.tags }}
+          EXTRA_TAGS: ${{ steps.meta_extra.outputs.tags }}
         run: |
           docker container prune --force
           # Drop what this job tagged, then dangling layers. Base and service images (postgres,
           # ...) stay: `image prune --all` evicted them, so the next build or CI job on this VM
           # pulled them again (a 1 GB postgres image took 40 s+).
-          printf '%s\n' "$TAGS" | xargs -r docker rmi 2>/dev/null || true
+          printf '%s\n%s\n' "$TAGS" "$EXTRA_TAGS" | xargs -r docker rmi 2>/dev/null || true
           docker image prune --force
           docker volume prune --force
           # Other repos' builds reuse this VM's build cache; cap it, don't wipe it.
