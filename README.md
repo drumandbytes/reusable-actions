@@ -65,7 +65,7 @@ rather than race; only the newest waiting run proceeds.
 | Input | Required | Default | Description |
 |---|---|---|---|
 | `working-directory` | yes | — | Directory holding the worker's wrangler config and `package.json` |
-| `node-version` | no | `24` | Fallback Node.js version (see mise note above) |
+| `node-version` | no | `26` | Fallback Node.js version (see mise note above) |
 | `install-dependencies` | no | `true` | Run `npm ci` first. `false` for workers with no `package-lock.json` (Node is still set up for wrangler) |
 | `runner` | no | `ubuntu-latest` | |
 
@@ -110,7 +110,7 @@ Builds and deploys a Cloudflare Pages site. Defaults target a Vite-style app
 | `install-dependencies` | no | `true` | Run `npm ci` first; `false` for static sites with no lockfile (Node is still set up) |
 | `build-command` | no | `npm run build` | Shell command run before deploy; empty string deploys sources as-is |
 | `output-directory` | no | `dist` | Directory wrangler publishes, relative to `working-directory` |
-| `node-version` | no | `24` | Fallback Node.js version |
+| `node-version` | no | `26` | Fallback Node.js version |
 | `build-env` | no | `{}` | JSON object of build-time env vars, e.g. Vite `VITE_*` values |
 | `runner` | no | `ubuntu-latest` | |
 | `sitemap-artifact` | no | `""` | Upload the built `sitemap*.xml` files as this artifact, for `indexnow.yml` |
@@ -182,7 +182,7 @@ One root lint job, then one job per package running its check command.
 | `lint-directory` | no | `.` | Where the lint job installs and runs |
 | `lint-command` | no | `npm run lint` | |
 | `package-manager` | no | `npm` | `npm` or `pnpm` (pnpm installs once from the workspace root); anything else fails the job |
-| `node-version` | no | `24` | Fallback Node.js version |
+| `node-version` | no | `26` | Fallback Node.js version |
 | `runner` | no | `ubuntu-latest` | |
 
 ```yaml
