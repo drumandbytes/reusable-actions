@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.22.0](https://github.com/drumandbytes/reusable-actions/compare/v1.21.0...v1.22.0) (2026-12-03)
+
+
+### Features
+
+* default Node.js version 26 (LTS) ([#81](https://github.com/drumandbytes/reusable-actions/issues/81)) ([17f66a7](https://github.com/drumandbytes/reusable-actions/commit/17f66a74f803651c84876960fa1e7c478743377b))
+
 ## [1.21.0](https://github.com/drumandbytes/reusable-actions/compare/v1.20.6...v1.21.0) (2026-12-03)
 
 
