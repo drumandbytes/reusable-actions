@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.6](https://github.com/drumandbytes/reusable-actions/compare/v1.20.5...v1.20.6) (2026-12-03)
+
+
+### Bug Fixes
+
+* **zizmor:** empty stale submodule directories before the audit ([#77](https://github.com/drumandbytes/reusable-actions/issues/77)) ([7ec5a2a](https://github.com/drumandbytes/reusable-actions/commit/7ec5a2aa840a0abb836017a851435ffacbe13711))
+
 ## [1.20.5](https://github.com/drumandbytes/reusable-actions/compare/v1.20.4...v1.20.5) (2026-11-28)
 
 
