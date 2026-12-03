@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.21.0](https://github.com/drumandbytes/reusable-actions/compare/v1.20.6...v1.21.0) (2026-12-03)
+
+
+### Features
+
+* **docker-publish:** build a second image in the same job ([#79](https://github.com/drumandbytes/reusable-actions/issues/79)) ([eba38cc](https://github.com/drumandbytes/reusable-actions/commit/eba38cc1793d0c08622d7dffac7f8a339ee8127d))
+
 ## [1.20.6](https://github.com/drumandbytes/reusable-actions/compare/v1.20.5...v1.20.6) (2026-12-03)
 
 
