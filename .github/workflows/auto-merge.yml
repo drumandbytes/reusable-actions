@@ -28,7 +28,7 @@ on:
         description: squash, merge or rebase.
         required: false
         type: string
-        default: squash
+        default: rebase
       use-app-token-for-merge:
         description: >-
           Merge with the dnb-robot app token (needs both secrets) instead of
