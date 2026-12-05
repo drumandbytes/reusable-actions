@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.22.1](https://github.com/drumandbytes/reusable-actions/compare/v1.22.0...v1.22.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **auto-merge:** default merge-method to rebase ([25ec282](https://github.com/drumandbytes/reusable-actions/commit/25ec2825da419f18bf41b0aa8c0590463c992066))
+* **deps:** bump zizmorcore/zizmor-action ([ab35c79](https://github.com/drumandbytes/reusable-actions/commit/ab35c79acaacca863de56d7dadcecc4876f470c5))
+
 ## [1.22.0](https://github.com/drumandbytes/reusable-actions/compare/v1.21.0...v1.22.0) (2026-12-03)
 
 
