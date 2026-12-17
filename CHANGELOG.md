@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.22.2](https://github.com/drumandbytes/reusable-actions/compare/v1.22.1...v1.22.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* **indexnow:** send the request body on stdin instead of as an argument ([2bc689c](https://github.com/drumandbytes/reusable-actions/commit/2bc689c6a6e026ba904495318fb51902e54434ff))
+
 ## [1.22.1](https://github.com/drumandbytes/reusable-actions/compare/v1.22.0...v1.22.1) (2026-12-05)
 
 
