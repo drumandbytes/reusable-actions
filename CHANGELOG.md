@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.22.3](https://github.com/drumandbytes/reusable-actions/compare/v1.22.2...v1.22.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** bump googleapis/release-please-action ([d23b266](https://github.com/drumandbytes/reusable-actions/commit/d23b2661b0b2046ce0da2d9751aec9eef5a7f2d9))
+
 ## [1.22.2](https://github.com/drumandbytes/reusable-actions/compare/v1.22.1...v1.22.2) (2026-12-17)
 
 
