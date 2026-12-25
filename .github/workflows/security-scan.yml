@@ -120,7 +120,7 @@ jobs:
           cache-dir: ${{ runner.environment == 'self-hosted' && format('{0}/trivy', runner.tool_cache) || format('{0}/.cache/trivy', github.workspace) }}
 
       - name: Clean self-hosted runner Docker storage
-        if: ${{ always() && runner.environment == 'self-hosted' }}
+        if: ${{ always() && runner.environment == 'self-hosted' && inputs.scan-type == 'image' }}
         run: |
           docker container prune --force
           # Only the scanned image and dangling layers: pruning every unused image made the
