@@ -129,5 +129,5 @@ jobs:
           docker image prune --force
           docker volume prune --force
           # Keep the build cache for the next job; cap it instead of wiping it.
-          docker buildx prune --builder default --force --max-used-space 20GB
+          docker buildx prune --builder default --force --max-used-space 10GB
           docker system df
