@@ -65,7 +65,7 @@ jobs:
   trivy:
     name: Trivy
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 15
     steps:
       # Any other value would skip the scan and pass green.
       - name: Validate scan-type

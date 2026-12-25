@@ -35,7 +35,7 @@ jobs:
     name: Format check
     if: inputs.check-format
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
@@ -49,7 +49,7 @@ jobs:
   validate:
     name: Validate
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:

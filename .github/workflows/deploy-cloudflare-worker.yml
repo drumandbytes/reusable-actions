@@ -35,7 +35,7 @@ jobs:
   deploy:
     name: Deploy ${{ inputs.working-directory }}
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 15
     # Queue rather than cancel, so an older deploy can't finish last and win.
     concurrency:
       group: cloudflare-worker-deploy-${{ inputs.working-directory }}-${{ github.ref }}

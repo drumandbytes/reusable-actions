@@ -60,7 +60,7 @@ jobs:
   deploy:
     name: Deploy ${{ inputs.project-name }}
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 15
     # Queue rather than cancel, so an older deploy can't finish last and win.
     concurrency:
       group: cloudflare-pages-deploy-${{ inputs.project-name }}-${{ github.ref }}

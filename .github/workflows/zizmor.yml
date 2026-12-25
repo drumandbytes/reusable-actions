@@ -29,7 +29,7 @@ jobs:
   zizmor:
     name: zizmor
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
