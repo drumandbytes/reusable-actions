@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.22.4](https://github.com/drumandbytes/reusable-actions/compare/v1.22.3...v1.22.4) (2026-12-25)
+
+
+### Bug Fixes
+
+* cap the self-hosted build cache at 10 GB ([741b33e](https://github.com/drumandbytes/reusable-actions/commit/741b33e8e6e3ecc682b654132c892d371049e1fa))
+* clean up Docker after image scans only ([a2dba77](https://github.com/drumandbytes/reusable-actions/commit/a2dba777f529b19ac8abc15b16a2719f3e02b1ff))
+* shorten job timeouts from 60 minutes ([59887d4](https://github.com/drumandbytes/reusable-actions/commit/59887d407c62b0434fa7249d90eeb696a725d061))
+
 ## [1.22.3](https://github.com/drumandbytes/reusable-actions/compare/v1.22.2...v1.22.3) (2026-12-19)
 
 
