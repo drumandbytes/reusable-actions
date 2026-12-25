@@ -29,7 +29,7 @@ permissions:
 jobs:
   release-please:
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 15
     steps:
       # dnb-robot, not GITHUB_TOKEN: only the app bypasses the main ruleset
       # (dnb-tf rulesets.tf). issues: for release-please's labels.

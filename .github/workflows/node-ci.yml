@@ -51,7 +51,7 @@ jobs:
     name: Lint
     if: inputs.run-lint
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: ${{ inputs.lint-directory }}
@@ -96,7 +96,7 @@ jobs:
     # An empty matrix is an error, not a skip.
     if: fromJSON(inputs.packages)[0] != null
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
