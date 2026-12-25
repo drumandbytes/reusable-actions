@@ -5,7 +5,7 @@ name: Docker publish
 # needs no QEMU and builds about as fast as amd64.
 #
 # On a self-hosted runner it builds with dockerd's own builder, whose layer
-# cache stays on the VM (capped at 20 GB afterwards). That builder does one
+# cache stays on the VM (capped at 10 GB afterwards). That builder does one
 # platform only, so pass `platforms: linux/amd64` there. Private repos get no
 # attestation: artifact attestations need GitHub Enterprise Cloud for them.
 
@@ -183,6 +183,6 @@ jobs:
           docker image prune --force
           docker volume prune --force
           # Other repos' builds reuse this VM's build cache; cap it, don't wipe it.
-          docker buildx prune --builder default --force --max-used-space 20GB
+          docker buildx prune --builder default --force --max-used-space 10GB
           docker system df
         shell: bash
