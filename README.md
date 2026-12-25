@@ -42,7 +42,7 @@ Common to all of them:
 - **`runner`**: every workflow except `go-ci` and `python-action-ci` takes a
   `runner` input (default `ubuntu-latest`) to move its jobs onto self-hosted
   runners.
-- **Timeouts**: every job is capped at 60 minutes.
+- **Timeouts**: jobs are capped at 15 minutes, `go-ci` at 20 and `docker-publish` at 45.
 - **Node version**: the Node-based workflows read `node = "…"` from the
   nearest `mise.toml` / `.mise.toml`, searching from the working directory up
   to the repo root. The `node-version` input is only the fallback. The lookup
