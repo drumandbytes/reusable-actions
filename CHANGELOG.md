@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.22.5](https://github.com/drumandbytes/reusable-actions/compare/v1.22.4...v1.22.5) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** bump the actions group with 2 updates ([f63de5c](https://github.com/drumandbytes/reusable-actions/commit/f63de5cd4b5f984a935d3f2c25a1779bea90be02))
+
 ## [1.22.4](https://github.com/drumandbytes/reusable-actions/compare/v1.22.3...v1.22.4) (2026-12-25)
 
 
